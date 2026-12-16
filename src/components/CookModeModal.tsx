@@ -54,11 +54,11 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
   const [activeTimer, setActiveTimer] = useState<{
     id: string;
     label: string;
+    total: number;
     remaining: number;
     running: boolean;
   } | null>(null);
 
-  // Reset per recipe
   useEffect(() => {
     setCheckedSteps({});
     setActiveTimer(null);
@@ -77,9 +77,7 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
         .then((s) => {
           sentinel = s;
         })
-        .catch(() => {
-          // Graceful fallback in non-HTTPS / desktop environments
-        });
+        .catch(() => {});
     }
     return () => {
       if (sentinel) {
@@ -88,7 +86,6 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
     };
   }, [recipe, wakeLocked]);
 
-  // Live 1-second timer tick
   useEffect(() => {
     if (!activeTimer || !activeTimer.running) return;
     const interval = window.setInterval(() => {
@@ -119,11 +116,16 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
   const startTimer = (t: ExtractedTimer) => {
     setActiveTimer({
       id: t.id,
-      label: `${recipe.appliance === 'INSTANT POT' ? 'Instant Pot' : 'Oven'} · ${t.label}`,
+      label: `${recipe.appliance} · ${t.label}`,
+      total: t.totalSeconds,
       remaining: t.totalSeconds,
       running: true,
     });
   };
+
+  const ringRadius = 26;
+  const ringCirc = 2 * Math.PI * ringRadius;
+  const ringFraction = activeTimer ? activeTimer.remaining / Math.max(1, activeTimer.total) : 1;
 
   return (
     <AnimatePresence>
@@ -131,31 +133,33 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-[#050911] flex flex-col"
+        className="fixed inset-0 z-50 tokyo-grid-bg flex flex-col"
       >
         {/* Top Cook Mode Bar */}
-        <header className="px-4 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3 border-b border-white/[0.1] ios-glass space-y-3">
+        <header className="px-4 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3 border-b-[1.5px] border-[#111111] tokyo-glass space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#38BDF8]">
+              <div className="flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold text-[#5C6455] uppercase">
                 {recipe.appliance === 'INSTANT POT' ? (
-                  <CookingPot size={14} weight="bold" />
+                  <CookingPot size={14} weight="bold" className="text-[#111111]" />
                 ) : (
-                  <Fire size={14} weight="bold" />
+                  <Fire size={14} weight="bold" className="text-[#111111]" />
                 )}
-                Cook Mode · {recipe.appliance === 'INSTANT POT' ? 'Instant Pot' : 'Oven'}
+                COOK MODE · {recipe.appliance}
               </div>
-              <h2 className="text-[18px] font-semibold text-white truncate">{recipe.title}</h2>
+              <h2 className="font-editorial text-[24px] font-extrabold text-[#111111] uppercase leading-tight truncate">
+                {recipe.title}
+              </h2>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setWakeLocked((v) => !v)}
-                className={`min-h-[38px] px-3 rounded-full text-[12px] font-medium flex items-center gap-1.5 cursor-pointer transition ${
+                className={`min-h-[38px] px-3 rounded-full text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer border border-[#111111] transition ${
                   wakeLocked
-                    ? 'bg-[#34D399]/18 text-[#34D399] border border-[#34D399]/40'
-                    : 'bg-white/[0.06] text-[#8CA3C4] border border-white/[0.1]'
+                    ? 'bg-[#D4FF00] text-[#111111]'
+                    : 'bg-white text-[#5C6455]'
                 }`}
               >
                 <Sun size={14} weight="bold" />
@@ -166,7 +170,7 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Exit Cook Mode"
-                className="w-10 h-10 rounded-full bg-white/[0.08] text-white flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center cursor-pointer"
               >
                 <X size={18} weight="bold" />
               </button>
@@ -175,37 +179,63 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
 
           {/* Step Completion Bar */}
           <div className="flex items-center gap-3">
-            <div className="flex-1 h-1.5 rounded-full bg-white/[0.1] overflow-hidden">
+            <div className="flex-1 h-2 rounded-full bg-white border border-[#111111]/25 overflow-hidden">
               <div
-                className="h-full bg-[#34D399] transition-all duration-300"
+                className="h-full bg-[#111111] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <span className="font-mono-tech text-[12px] text-[#9BB4D8] shrink-0">
-              {completedCount}/{allSteps.length} steps
+            <span className="font-mono-tech text-[11px] font-semibold text-[#111111] shrink-0 uppercase">
+              {completedCount}/{allSteps.length} STEPS
             </span>
           </div>
 
-          {/* Floating Active Countdown Timer */}
+          {/* Signature Circular Ring Countdown Timer (Tokyo Editorial Board) */}
           {activeTimer && (
-            <div className="rounded-2xl bg-[#0F2142] border border-[#38BDF8]/50 px-4 py-3 flex items-center justify-between gap-3">
-              <div>
-                <div className="text-[11px] font-medium text-[#38BDF8]">{activeTimer.label}</div>
-                <div
-                  className={`font-mono-tech text-[26px] font-bold leading-tight ${
-                    activeTimer.remaining === 0 ? 'text-[#34D399]' : 'text-white'
-                  }`}
-                >
-                  {activeTimer.remaining === 0 ? 'DONE' : formatClock(activeTimer.remaining)}
+            <div className="tokyo-card rounded-[16px] px-4 py-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="relative w-15 h-15 flex items-center justify-center shrink-0">
+                  <svg className="w-15 h-15 -rotate-90" viewBox="0 0 64 64">
+                    <circle
+                      cx="32"
+                      cy="32"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="#E5E3DA"
+                      strokeWidth="4"
+                    />
+                    <circle
+                      cx="32"
+                      cy="32"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="#111111"
+                      strokeWidth="4"
+                      strokeDasharray={ringCirc}
+                      strokeDashoffset={ringCirc * (1 - ringFraction)}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute font-mono-tech text-[12px] font-bold text-[#111111]">
+                    {activeTimer.remaining === 0 ? 'DONE' : formatClock(activeTimer.remaining)}
+                  </span>
+                </div>
+                <div>
+                  <div className="font-mono-tech text-[10px] font-semibold text-[#5C6455] uppercase">
+                    {activeTimer.label}
+                  </div>
+                  <div className="font-editorial text-[24px] font-extrabold leading-none text-[#111111] mt-0.5">
+                    {activeTimer.remaining === 0 ? 'TIMER DONE' : formatClock(activeTimer.remaining)}
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() =>
                     setActiveTimer((p) => (p ? { ...p, running: !p.running } : p))
                   }
-                  className="w-11 h-11 rounded-full bg-[#2589FF] text-[#040914] flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 rounded-full bg-[#111111] text-[#D4FF00] flex items-center justify-center cursor-pointer"
                   aria-label={activeTimer.running ? 'Pause timer' : 'Resume timer'}
                 >
                   {activeTimer.running ? (
@@ -218,10 +248,10 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
                   type="button"
                   onClick={() =>
                     setActiveTimer((p) =>
-                      p ? { ...p, remaining: p.remaining + 60 } : p
+                      p ? { ...p, total: p.total + 60, remaining: p.remaining + 60 } : p
                     )
                   }
-                  className="min-h-[44px] px-3 rounded-full bg-white/[0.08] text-[12px] font-mono-tech text-white cursor-pointer"
+                  className="min-h-[44px] px-3 rounded-full bg-[#F7F6F2] border border-[#111111]/25 text-[12px] font-mono-tech font-semibold text-[#111111] cursor-pointer"
                 >
                   +1m
                 </button>
@@ -229,7 +259,7 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
                   type="button"
                   onClick={() => setActiveTimer(null)}
                   aria-label="Clear timer"
-                  className="w-10 h-10 rounded-full bg-white/[0.06] text-[#9BB4D8] flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-white border border-[#111111]/20 text-[#111111] flex items-center justify-center cursor-pointer"
                 >
                   <ArrowCounterClockwise size={16} />
                 </button>
@@ -240,12 +270,12 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
 
         {/* Scrollable Large Tap-to-Check Steps */}
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-w-xl mx-auto w-full">
-          {/* Naomi Reminder Banner */}
-          <div className="rounded-2xl bg-[#0D1E3B] border border-[#38BDF8]/40 p-3.5 flex items-start gap-2.5">
-            <Baby size={18} weight="bold" className="text-[#38BDF8] shrink-0 mt-0.5" />
-            <div className="text-[13px] text-[#DCE9FA] leading-snug">
-              <span className="font-semibold text-[#38BDF8]">
-                Naomi (12m+) Split at Step {recipe.babyProtocol.splitAtStep}:
+          {/* Naomi Reminder Sticker Banner */}
+          <div className="tokyo-sticker rounded-[16px] p-3.5 flex items-start gap-2.5">
+            <Baby size={18} weight="bold" className="text-[#111111] shrink-0 mt-0.5" />
+            <div className="text-[13px] text-[#111111] leading-snug">
+              <span className="font-bold">
+                NAOMI (12M+) SPLIT AT STEP {recipe.babyProtocol.splitAtStep}:
               </span>{' '}
               {recipe.babyProtocol.instruction}
             </div>
@@ -259,12 +289,12 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
             return (
               <div
                 key={idx}
-                className={`rounded-2xl border transition ${
+                className={`rounded-[16px] border-[1.5px] transition ${
                   done
-                    ? 'bg-white/[0.02] border-white/[0.06] opacity-55'
+                    ? 'bg-[#F7F6F2] border-[#111111]/20 opacity-55'
                     : isSplit
-                    ? 'bg-[#102549] border-[#38BDF8]/60'
-                    : 'bg-[#0C1425] border-white/[0.1]'
+                    ? 'bg-[#D4FF00]/35 border-[#111111]'
+                    : 'bg-white border-[#111111]'
                 }`}
               >
                 <button
@@ -273,17 +303,17 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
                   className="w-full min-h-[72px] p-4 flex items-start gap-3.5 text-left cursor-pointer"
                 >
                   <span
-                    className={`mt-0.5 w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition ${
+                    className={`mt-0.5 w-7 h-7 rounded-[7px] border-[1.5px] border-[#111111] flex items-center justify-center shrink-0 transition font-mono-tech text-xs font-bold ${
                       done
-                        ? 'bg-[#34D399] border-[#34D399] text-[#050A12]'
-                        : 'border-[#38BDF8]/60 bg-white/[0.03] text-[#8CA3C4] font-mono-tech text-xs'
+                        ? 'bg-[#111111] text-[#D4FF00]'
+                        : 'bg-white text-[#111111]'
                     }`}
                   >
                     {done ? <Check size={15} weight="bold" /> : idx + 1}
                   </span>
                   <span
                     className={`text-[15px] leading-relaxed ${
-                      done ? 'line-through text-[#7F97BA]' : 'text-[#F2F6FD]'
+                      done ? 'line-through text-[#5C6455]' : 'text-[#111111]'
                     }`}
                   >
                     {step}
@@ -297,10 +327,10 @@ export const CookModeModal: React.FC<CookModeModalProps> = ({
                         key={t.id}
                         type="button"
                         onClick={() => startTimer(t)}
-                        className="min-h-[38px] px-3.5 rounded-full bg-[#2589FF]/18 border border-[#38BDF8]/50 text-[#38BDF8] text-[13px] font-medium inline-flex items-center gap-1.5 active:scale-[0.97] transition cursor-pointer"
+                        className="min-h-[38px] px-3.5 rounded-full bg-[#111111] text-[#D4FF00] text-[12px] font-mono-tech font-semibold inline-flex items-center gap-1.5 active:scale-[0.97] transition cursor-pointer"
                       >
                         <Timer size={15} weight="bold" />
-                        Start {t.label} timer
+                        START {t.label.toUpperCase()} TIMER
                       </button>
                     ))}
                   </div>

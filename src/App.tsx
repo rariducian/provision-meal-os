@@ -177,61 +177,68 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#060A12] text-[#F2F6FD] relative flex flex-col">
-      {/* Subtle CRT scanlines on fixed pointer-events-none layer */}
-      <div className="fixed inset-0 pointer-events-none crt-scanlines z-40" />
-
+    <div className="min-h-[100dvh] tokyo-grid-bg text-[#111111] relative flex flex-col">
       <div className="w-full max-w-6xl mx-auto flex-1 flex flex-col lg:grid lg:grid-cols-[1fr_430px] lg:gap-10 lg:px-8 lg:py-6">
-        {/* Desktop Left Telemetry Sidebar */}
+        {/* Desktop Left Editorial Column */}
         <aside className="hidden lg:flex flex-col justify-between gap-6 py-3">
           <div className="space-y-6">
             <div className="space-y-3">
               <BrandMark />
-              <p className="text-[15px] text-[#9BB4D8] max-w-md leading-relaxed">
-                Minimalist household meal planner for Mann, Tiffany &amp; Naomi (12.5m).
-                Matches Coles, Woolworths &amp; Aldi specials against RecipeTin Eats Instant
-                Pot and oven batch recipes, capped at 3 meals per week.
+              <p className="text-[15px] text-[#4A4F45] max-w-md leading-relaxed">
+                Minimalist 3-meal batch planner for Mann, Tiffany &amp; Naomi (12.5m). Matches
+                Coles, Woolworths &amp; Aldi specials against RecipeTin Eats Instant Pot and oven
+                recipes, with consolidated 2-shop lists and live calendar sync.
               </p>
             </div>
 
-            <div className="ios-group rounded-2xl p-4 space-y-3">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.14em] text-[#34D399] uppercase">
+            <div className="tokyo-card rounded-[18px] p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-[#111111]/15 pb-2.5">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold tracking-[0.1em] text-[#111111] uppercase">
                   <Tag size={14} weight="bold" />
                   Melbourne Specials · Week 51
                 </span>
-                <span className="text-xs text-[#7F97BA]">Blackburn North</span>
+                <span className="tokyo-sticker px-2 py-0.5 rounded font-mono-tech text-[10px] font-bold">
+                  BLACKBURN NORTH
+                </span>
               </div>
               <div className="space-y-2.5 text-[13px]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#CBD9EE]">Coles RSPCA Chicken Thighs (1kg)</span>
-                  <span className="font-mono-tech text-[#34D399]">$10.50 (-28%)</span>
+                  <span className="text-[#111111] font-medium">Coles RSPCA Chicken Thighs (1kg)</span>
+                  <span className="font-mono-tech font-semibold bg-[#D4FF00] px-1.5 py-0.5 rounded">
+                    $10.50 (-28%)
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#CBD9EE]">Woolworths Atlantic Salmon (700g)</span>
-                  <span className="font-mono-tech text-[#34D399]">$17.50 (-27%)</span>
+                  <span className="text-[#111111] font-medium">Woolworths Atlantic Salmon (700g)</span>
+                  <span className="font-mono-tech font-semibold bg-[#D4FF00] px-1.5 py-0.5 rounded">
+                    $17.50 (-27%)
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#CBD9EE]">Aldi Red Split Lentils + Spinach</span>
-                  <span className="font-mono-tech text-[#34D399]">$4.98 (-28%)</span>
+                  <span className="text-[#111111] font-medium">Aldi Red Split Lentils + Spinach</span>
+                  <span className="font-mono-tech font-semibold bg-[#D4FF00] px-1.5 py-0.5 rounded">
+                    $4.98 (-28%)
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#CBD9EE]">Woolworths Beef Chuck Steak (800g)</span>
-                  <span className="font-mono-tech text-[#34D399]">$13.60 (-26%)</span>
+                  <span className="text-[#111111] font-medium">Woolworths Beef Chuck Steak (800g)</span>
+                  <span className="font-mono-tech font-semibold bg-[#D4FF00] px-1.5 py-0.5 rounded">
+                    $13.60 (-26%)
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div className="ios-group rounded-2xl p-4 space-y-2.5">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
-                <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#38BDF8] uppercase">
+            <div className="tokyo-group rounded-[18px] p-4 space-y-2.5">
+              <div className="flex items-center justify-between border-b border-[#111111]/12 pb-2.5">
+                <span className="font-mono-tech text-[11px] font-bold tracking-[0.1em] text-[#111111] uppercase">
                   Calendar Conflict Radar
                 </span>
-                <span className="text-xs text-[#7F97BA]">
+                <span className="font-mono-tech text-[11px] text-[#5C6455]">
                   {REAL_CALENDAR_BUSY.length} live events
                 </span>
               </div>
-              <div className="space-y-2 text-[13px] text-[#9BB4D8]">
+              <div className="space-y-2 text-[13px] text-[#4A4F45]">
                 <div>Thu 11:00 · Mister Minit Blackburn Sq → Chain Shop 01</div>
                 <div>Fri 16:00 · Twilight Christmas Market → Batch 01 leftovers</div>
                 <div>Sat 17:30 · Whitehorse Carols 2026 → Batch 01 leftovers</div>
@@ -240,21 +247,21 @@ export default function App() {
             </div>
           </div>
 
-          <div className="font-mono-tech text-[11px] text-[#5B759B] flex items-center justify-between border-t border-white/[0.08] pt-3">
-            <span>PROVISION OS v2.4 · iOS HIG Mobile Shell</span>
-            <span>Mann + Tiffany</span>
+          <div className="font-mono-tech text-[11px] text-[#5C6455] flex items-center justify-between border-t border-[#111111]/15 pt-3">
+            <span>PROVISION // TOKYO CONVENIENCE EDITORIAL</span>
+            <span>MANN + TIFFANY</span>
           </div>
         </aside>
 
         {/* Primary iOS HIG Mobile App Shell */}
-        <main className="flex-1 flex flex-col w-full max-w-[440px] mx-auto lg:ios-card lg:rounded-[34px] lg:overflow-hidden min-h-[100dvh] lg:min-h-[790px] lg:max-h-[860px]">
-          {/* Frosted iOS Top Bar */}
-          <header className="px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-white/[0.08] ios-glass sticky top-0 z-30 space-y-3">
+        <main className="flex-1 flex flex-col w-full max-w-[440px] mx-auto lg:border-[2px] lg:border-[#111111] lg:rounded-[34px] lg:bg-[#F7F6F2] lg:shadow-[0_12px_0_rgba(17,17,17,0.12)] lg:overflow-hidden min-h-[100dvh] lg:min-h-[790px] lg:max-h-[860px]">
+          {/* Frosted Paper Top Bar */}
+          <header className="px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-[#111111]/15 tokyo-glass sticky top-0 z-30 space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <BrandMark compact />
 
-              {/* Native iOS Segmented Control with spring sliding thumb */}
-              <div className="relative inline-flex items-center rounded-full bg-white/[0.07] p-1 border border-white/[0.08]">
+              {/* Native iOS Segmented Control */}
+              <div className="relative inline-flex items-center rounded-full bg-white p-1 border border-[#111111]/25">
                 {(['MANN', 'TIFFANY'] as PartnerId[]).map((p) => {
                   const active = activePartner === p;
                   return (
@@ -262,15 +269,15 @@ export default function App() {
                       key={p}
                       type="button"
                       onClick={() => setActivePartner(p)}
-                      className={`relative z-10 min-h-[32px] px-3.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
-                        active ? 'text-[#040914]' : 'text-[#9BB4D8]'
+                      className={`relative z-10 min-h-[30px] px-3.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
+                        active ? 'text-[#D4FF00]' : 'text-[#5C6455]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="partner-pill"
                           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 rounded-full bg-[#2589FF] -z-10"
+                          className="absolute inset-0 rounded-full bg-[#111111] -z-10"
                         />
                       )}
                       {p === 'TIFFANY' ? 'Tiff' : 'Mann'}
@@ -280,25 +287,25 @@ export default function App() {
               </div>
             </div>
 
-            {/* Clean 3-Slot Quota Progress Bar */}
+            {/* 3-Slot Quota Progress Bar */}
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 flex-1">
+              <div className="flex items-center gap-1.5 flex-1">
                 {Array.from({ length: MAX_MEALS }).map((_, idx) => {
                   const filled = idx < approvedIds.length;
                   return (
                     <div
                       key={idx}
-                      className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-                        filled ? 'bg-[#38BDF8]' : 'bg-white/[0.1]'
+                      className={`h-2 flex-1 rounded-full border border-[#111111]/25 transition-colors duration-300 ${
+                        filled ? 'bg-[#111111]' : 'bg-white'
                       }`}
                     />
                   );
                 })}
               </div>
-              <div className="font-mono-tech text-[11px] text-[#9BB4D8] shrink-0">
-                {approvedIds.length}/{MAX_MEALS} meals
+              <div className="font-mono-tech text-[11px] font-semibold text-[#111111] shrink-0">
+                {approvedIds.length}/{MAX_MEALS} MEALS
                 {totalWeeklySavings > 0 && (
-                  <span className="text-[#34D399] ml-2 font-semibold">
+                  <span className="ml-2 px-1.5 py-0.5 rounded bg-[#D4FF00] text-[#111111]">
                     -${totalWeeklySavings.toFixed(2)}
                   </span>
                 )}
@@ -367,15 +374,15 @@ export default function App() {
             )}
           </section>
 
-          {/* Frosted iOS Bottom Tab Bar */}
+          {/* Frosted Paper iOS Bottom Tab Bar */}
           <nav
             aria-label="Primary navigation"
-            className="fixed bottom-0 left-0 right-0 lg:static z-30 border-t border-white/[0.08] ios-glass px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
+            className="fixed bottom-0 left-0 right-0 lg:static z-30 border-t border-[#111111]/15 tokyo-glass px-3 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
           >
             <div className="max-w-[440px] mx-auto grid grid-cols-4 gap-1">
               {(
                 [
-                  { id: 'DECK', label: 'Deck', icon: Cards },
+                  { id: 'DECK', label: 'Pack', icon: Cards },
                   {
                     id: 'PLAN',
                     label: approvedIds.length > 0 ? `Plan (${approvedIds.length})` : 'Plan',
@@ -394,11 +401,11 @@ export default function App() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`min-h-[48px] rounded-2xl flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${
                       active
-                        ? 'text-[#38BDF8] bg-[#2589FF]/14'
-                        : 'text-[#7F97BA] hover:text-[#CBD9EE]'
+                        ? 'text-[#111111] bg-[#D4FF00] border border-[#111111] font-semibold'
+                        : 'text-[#5C6455] border border-transparent hover:text-[#111111]'
                     }`}
                   >
-                    <Icon size={22} weight={active ? 'fill' : 'regular'} />
+                    <Icon size={21} weight={active ? 'fill' : 'regular'} />
                     <span className="text-[11px] font-medium tracking-tight">{tab.label}</span>
                   </button>
                 );

@@ -45,21 +45,25 @@ export const ShopView: React.FC<ShopViewProps> = ({
     items: ConsolidatedShopItem[]
   ) => (
     <div className="space-y-2">
-      <div className="px-1 flex items-end justify-between gap-2">
+      <div className="px-0.5 flex items-end justify-between gap-2">
         <div>
-          <h2 className="text-[14px] font-semibold text-white">{waveTitle}</h2>
-          <p className="text-[12px] text-[#38BDF8]">{windowLabel}</p>
+          <h2 className="font-editorial text-[19px] font-bold uppercase text-[#111111] leading-none">
+            {waveTitle}
+          </h2>
+          <p className="font-mono-tech text-[11px] text-[#5C6455] mt-1">{windowLabel}</p>
         </div>
-        <span className="text-[12px] text-[#8CA3C4]">{items.length} items</span>
+        <span className="font-mono-tech text-[11px] text-[#5C6455] uppercase">
+          {items.length} ITEMS
+        </span>
       </div>
 
-      <div className="ios-group rounded-2xl overflow-hidden">
+      <div className="tokyo-card rounded-[18px] overflow-hidden">
         {items.length === 0 ? (
-          <div className="p-4 text-[13px] text-[#8CA3C4]">
+          <div className="p-4 text-[13px] text-[#5C6455]">
             No items matched for this shop wave.
           </div>
         ) : (
-          <div className="divide-y divide-white/[0.07]">
+          <div className="divide-y divide-[#111111]/12">
             {items.map((item) => {
               const done = Boolean(checkedItems[item.id]);
               return (
@@ -68,15 +72,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   type="button"
                   onClick={() => onToggleItem(item.id)}
                   className={`w-full min-h-[58px] px-4 py-3 flex items-center justify-between gap-3 text-left transition cursor-pointer ${
-                    done ? 'opacity-45 bg-black/20' : 'active:bg-white/[0.04]'
+                    done ? 'opacity-45 bg-[#F7F6F2]' : 'active:bg-[#F7F6F2]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition ${
-                        done
-                          ? 'bg-[#34D399] border-[#34D399] text-[#050A12]'
-                          : 'border-[#38BDF8]/50 bg-white/[0.03]'
+                      className={`w-5.5 h-5.5 rounded-[5px] border-[1.5px] border-[#111111] flex items-center justify-center shrink-0 transition ${
+                        done ? 'bg-[#111111] text-[#D4FF00]' : 'bg-white'
                       }`}
                     >
                       {done && <Check size={13} weight="bold" />}
@@ -85,19 +87,19 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`text-[14px] font-medium truncate ${
-                            done ? 'line-through text-[#7F97BA]' : 'text-[#F2F6FD]'
+                            done ? 'line-through text-[#5C6455]' : 'text-[#111111]'
                           }`}
                         >
                           {item.name}
                         </span>
                         {item.mealCount > 1 && (
-                          <span className="shrink-0 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#2589FF]/20 text-[#38BDF8] text-[10px] font-semibold">
+                          <span className="shrink-0 tokyo-sticker inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-mono-tech text-[10px] font-semibold">
                             <GitMerge size={10} weight="bold" />
                             {item.mealCount} meals
                           </span>
                         )}
                       </div>
-                      <div className="text-[12px] text-[#8CA3C4] truncate">
+                      <div className="font-mono-tech text-[11px] text-[#5C6455] truncate">
                         {item.quantityDisplay} ·{' '}
                         {item.store === 'WOOLWORTHS'
                           ? 'Woolworths'
@@ -109,11 +111,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     </div>
                   </div>
                   <div className="text-right shrink-0 font-mono-tech">
-                    <div className="text-[14px] font-semibold text-white">
+                    <div className="text-[14px] font-semibold text-[#111111]">
                       ${item.specialPrice.toFixed(2)}
                     </div>
                     {item.isSpecial && (
-                      <div className="text-[11px] text-[#34D399]">
+                      <div className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#D4FF00] text-[#111111] inline-block mt-0.5">
                         -${(item.regularPrice - item.specialPrice).toFixed(2)}
                       </div>
                     )}
@@ -131,32 +133,36 @@ export const ShopView: React.FC<ShopViewProps> = ({
     <div className="space-y-4 pb-4">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <p className="text-[12px] font-medium text-[#34D399] inline-flex items-center gap-1">
-            <Tag size={13} weight="bold" />
-            Coles · Woolworths · Aldi
+          <p className="font-mono-tech text-[11px] text-[#5C6455] uppercase inline-flex items-center gap-1">
+            <Tag size={13} weight="bold" className="text-[#111111]" />
+            COLES · WOOLWORTHS · ALDI
           </p>
-          <h1 className="text-[22px] font-semibold tracking-tight text-white">2-Shop List</h1>
+          <h1 className="font-editorial text-[32px] font-extrabold leading-none tracking-tight text-[#111111] uppercase mt-0.5">
+            2-SHOP LIST
+          </h1>
         </div>
-        <span className="font-mono-tech text-[12px] text-[#8CA3C4]">
-          {checkedCount}/{allItems.length} done
+        <span className="font-mono-tech text-[12px] font-semibold text-[#111111]">
+          {checkedCount}/{allItems.length} DONE
         </span>
       </div>
 
-      {/* Basket Summary + Consolidation Badge + Native iOS Segmented Filter */}
-      <div className="ios-group rounded-2xl p-4 space-y-3.5">
+      {/* Basket Summary + Native iOS Segmented Filter */}
+      <div className="tokyo-card rounded-[18px] p-4 space-y-3.5">
         <div className="flex items-baseline justify-between gap-2">
           <div>
-            <div className="text-[12px] text-[#8CA3C4]">Consolidated weekly basket</div>
-            <div className="text-[24px] font-semibold tracking-tight text-white mt-0.5">
+            <div className="font-mono-tech text-[11px] text-[#5C6455] uppercase">
+              Consolidated Weekly Basket
+            </div>
+            <div className="font-editorial text-[34px] font-extrabold leading-none text-[#111111] mt-1">
               ${totalCost.toFixed(2)}
             </div>
           </div>
-          <div className="flex flex-col items-end gap-1">
-            <span className="px-3 py-1 rounded-full bg-[#34D399]/15 text-[#34D399] font-mono-tech text-[12px] font-semibold">
-              Save ${totalSaved.toFixed(2)}
+          <div className="flex flex-col items-end gap-1.5">
+            <span className="tokyo-sticker px-2.5 py-1 rounded-md font-mono-tech text-[12px] font-bold -rotate-1">
+              SAVE ${totalSaved.toFixed(2)}
             </span>
             {mergedCount > 0 && (
-              <span className="text-[11px] text-[#38BDF8] inline-flex items-center gap-1">
+              <span className="font-mono-tech text-[11px] font-semibold text-[#111111] inline-flex items-center gap-1">
                 <GitMerge size={12} weight="bold" />
                 {mergedCount} shared item{mergedCount > 1 ? 's' : ''} merged
               </span>
@@ -164,8 +170,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
           </div>
         </div>
 
-        {/* Native iOS Segmented Control */}
-        <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-white/[0.06]">
+        {/* Native iOS Segmented Store Control */}
+        <div className="grid grid-cols-4 gap-1 p-1 rounded-full bg-[#F7F6F2] border border-[#111111]/15">
           {(['ALL', 'COLES', 'WOOLWORTHS', 'ALDI'] as const).map((store) => {
             const active = storeFilter === store;
             const label =
@@ -181,15 +187,15 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 key={store}
                 type="button"
                 onClick={() => setStoreFilter(store)}
-                className={`relative z-10 min-h-[36px] rounded-lg text-[12px] font-medium cursor-pointer transition-colors ${
-                  active ? 'text-[#040914] font-semibold' : 'text-[#9BB4D8]'
+                className={`relative z-10 min-h-[36px] rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${
+                  active ? 'text-[#D4FF00]' : 'text-[#5C6455]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="store-filter-pill"
                     transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-lg bg-[#2589FF] -z-10"
+                    className="absolute inset-0 rounded-full bg-[#111111] -z-10"
                   />
                 )}
                 {label}
@@ -200,19 +206,19 @@ export const ShopView: React.FC<ShopViewProps> = ({
       </div>
 
       {allItems.length === 0 ? (
-        <div className="ios-group rounded-2xl p-6 text-center text-[14px] text-[#8CA3C4]">
+        <div className="tokyo-group rounded-[18px] p-6 text-center text-[14px] text-[#5C6455]">
           Approve at least 1 meal in Deck to generate your consolidated 2-shop list.
         </div>
       ) : (
         <>
           {renderWave(
-            'Shop 1 · Blackburn Square (Coles + Aldi)',
-            'Thu 17 Dec · 11:30–12:15 (after Mister Minit)',
+            'Shop 01 // Blackburn Square (Coles + Aldi)',
+            'THU 17 DEC · 11:30–12:15 (AFTER MISTER MINIT)',
             wave1
           )}
           {renderWave(
-            'Shop 2 · Woolworths Fresh Top-Up',
-            'Sun 20 Dec · 15:00–15:40 (after Docklands Market)',
+            'Shop 02 // Woolworths Fresh Top-Up',
+            'SUN 20 DEC · 15:00–15:40 (AFTER DOCKLANDS MARKET)',
             wave2
           )}
         </>

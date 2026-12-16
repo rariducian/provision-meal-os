@@ -40,15 +40,15 @@ interface PlanViewProps {
 function getBatchWindows(dayShift: number) {
   if (dayShift === 0) {
     return [
-      { label: 'Batch 1 · Thu–Sat', note: 'Covers Fri Twilight Market & Sat Carols' },
-      { label: 'Batch 2 · Sun–Mon', note: 'Covers Sun dinner & Mon Playgroup' },
-      { label: 'Batch 3 · Tue–Wed', note: 'Closes week with zero midweek stress' },
+      { label: '01 / THU–SAT', note: 'Covers Fri Twilight Market & Sat Carols' },
+      { label: '02 / SUN–MON', note: 'Covers Sun dinner & Mon Playgroup' },
+      { label: '03 / TUE–WED', note: 'Closes week with zero midweek stress' },
     ];
   }
   return [
-    { label: `Batch 1 · Shifted +${dayShift}d`, note: 'Pushed forward after busy night' },
-    { label: `Batch 2 · Shifted +${dayShift}d`, note: 'Calendar & reminders auto-shifted' },
-    { label: `Batch 3 · Shifted +${dayShift}d`, note: 'Zero-guilt flexible batch window' },
+    { label: `01 / SHIFTED +${dayShift}D`, note: 'Pushed forward after busy night' },
+    { label: `02 / SHIFTED +${dayShift}D`, note: 'Calendar & reminders auto-shifted' },
+    { label: `03 / SHIFTED +${dayShift}D`, note: 'Zero-guilt flexible batch window' },
   ];
 }
 
@@ -81,40 +81,46 @@ export const PlanView: React.FC<PlanViewProps> = ({
     <div className="space-y-4 pb-4">
       <div className="flex items-end justify-between px-0.5">
         <div>
-          <p className="text-[12px] font-medium text-[#38BDF8]">
-            Dec 17 – Dec 23 {dayShift > 0 ? `(Shifted +${dayShift}d)` : ''}
+          <p className="font-mono-tech text-[11px] text-[#5C6455] uppercase">
+            DEC 17 – DEC 23 {dayShift > 0 ? `(SHIFTED +${dayShift}D)` : ''}
           </p>
-          <h1 className="text-[22px] font-semibold tracking-tight text-white">Weekly Plan</h1>
+          <h1 className="font-editorial text-[32px] font-extrabold leading-none tracking-tight text-[#111111] uppercase mt-0.5">
+            WEEKLY PACK
+          </h1>
         </div>
-        <span className="font-mono-tech text-[12px] text-[#34D399] font-medium">
-          {approvedRecipes.length}/{maxMeals} slots
+        <span className="tokyo-sticker px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-semibold">
+          {approvedRecipes.length}/{maxMeals} SLOTS
         </span>
       </div>
 
       {/* Summary & Dual Partner Approval Card */}
-      <div className="ios-group rounded-2xl p-4 space-y-3.5">
+      <div className="tokyo-card rounded-[18px] p-4 space-y-3.5">
         <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-white/[0.04] p-3">
-            <div className="font-mono-tech text-[16px] font-semibold text-[#34D399]">
+          <div className="rounded-xl bg-[#D4FF00]/40 border border-[#111111]/20 p-3">
+            <div className="font-mono-tech text-[16px] font-bold text-[#111111]">
               ${totalSavings.toFixed(2)}
             </div>
-            <div className="text-[11px] text-[#8CA3C4] mt-0.5">Saved</div>
+            <div className="font-mono-tech text-[10px] text-[#4A4F45] uppercase mt-0.5">Saved</div>
           </div>
-          <div className="rounded-xl bg-white/[0.04] p-3">
-            <div className="font-mono-tech text-[16px] font-semibold text-white">
+          <div className="rounded-xl bg-[#F7F6F2] border border-[#111111]/12 p-3">
+            <div className="font-mono-tech text-[16px] font-bold text-[#111111]">
               ${totalEst.toFixed(0)}
             </div>
-            <div className="text-[11px] text-[#8CA3C4] mt-0.5">Est. Basket</div>
+            <div className="font-mono-tech text-[10px] text-[#5C6455] uppercase mt-0.5">
+              Est. Basket
+            </div>
           </div>
-          <div className="rounded-xl bg-white/[0.04] p-3">
-            <div className="font-mono-tech text-[16px] font-semibold text-[#38BDF8]">
+          <div className="rounded-xl bg-[#F7F6F2] border border-[#111111]/12 p-3">
+            <div className="font-mono-tech text-[16px] font-bold text-[#111111]">
               {totalActiveMin}m
             </div>
-            <div className="text-[11px] text-[#8CA3C4] mt-0.5">Active Prep</div>
+            <div className="font-mono-tech text-[10px] text-[#5C6455] uppercase mt-0.5">
+              Active Prep
+            </div>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#111111]/12 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {(['MANN', 'TIFFANY'] as PartnerId[]).map((p) => {
               const signed = planApprovedBy[p];
@@ -123,33 +129,33 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   key={p}
                   type="button"
                   onClick={() => onTogglePartnerSignoff(p)}
-                  className={`min-h-[38px] px-3.5 rounded-full text-[12px] font-medium flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[38px] px-3.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer border transition ${
                     signed
-                      ? 'bg-[#34D399]/18 border border-[#34D399]/50 text-[#34D399]'
-                      : 'bg-white/[0.06] border border-white/[0.1] text-[#A5BCDE]'
+                      ? 'bg-[#111111] border-[#111111] text-[#D4FF00]'
+                      : 'bg-[#F7F6F2] border-[#111111]/25 text-[#111111]'
                   }`}
                 >
                   <CheckCircle size={15} weight={signed ? 'fill' : 'regular'} />
-                  {p === 'TIFFANY' ? 'Tiff' : 'Mann'}: {signed ? 'Approved' : 'Tap to OK'}
+                  {p === 'TIFFANY' ? 'Tiff' : 'Mann'}: {signed ? 'OK' : 'Approve'}
                 </button>
               );
             })}
           </div>
-          <span className="text-[11px] text-[#7F97BA]">
-            {bothSigned ? 'Locked' : `As ${activePartner === 'TIFFANY' ? 'Tiff' : 'Mann'}`}
+          <span className="font-mono-tech text-[11px] text-[#5C6455] uppercase">
+            {bothSigned ? 'LOCKED' : `AS ${activePartner === 'TIFFANY' ? 'TIFF' : 'MANN'}`}
           </span>
         </div>
       </div>
 
       {/* Zero-Guilt Weeknight Recovery Bar */}
       {approvedRecipes.length > 0 && (
-        <div className="ios-group rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div className="tokyo-group rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[13px] font-medium text-white flex items-center gap-1.5">
-              <CalendarPlus size={15} className="text-[#F59E0B]" />
+            <div className="text-[13px] font-semibold text-[#111111] flex items-center gap-1.5">
+              <CalendarPlus size={15} weight="bold" />
               Weeknight blew up?
             </div>
-            <p className="text-[12px] text-[#8CA3C4]">
+            <p className="text-[12px] text-[#5C6455]">
               Push cook days +1d or swap batch order below.
             </p>
           </div>
@@ -157,7 +163,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
             <button
               type="button"
               onClick={() => onShiftWeek(1)}
-              className="min-h-[38px] px-3 rounded-full bg-[#F59E0B]/18 border border-[#F59E0B]/40 text-[#FBBF24] text-[12px] font-semibold cursor-pointer active:scale-95 transition"
+              className="min-h-[38px] px-3.5 rounded-full bg-[#D4FF00] border border-[#111111] text-[#111111] font-mono-tech text-[11px] font-semibold uppercase cursor-pointer active:scale-95 transition"
             >
               Shift +1d
             </button>
@@ -165,7 +171,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
               <button
                 type="button"
                 onClick={() => onShiftWeek(-dayShift)}
-                className="min-h-[38px] px-3 rounded-full bg-white/[0.07] text-[#CBD9EE] text-[12px] cursor-pointer"
+                className="min-h-[38px] px-3 rounded-full bg-[#F7F6F2] border border-[#111111]/25 text-[#111111] text-[12px] font-medium cursor-pointer"
               >
                 Reset
               </button>
@@ -174,7 +180,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
         </div>
       )}
 
-      {/* 3-Meal Batch Slots with Flexible Swap + Cook Mode */}
+      {/* 3-Meal Batch Slots */}
       <div className="space-y-3">
         {Array.from({ length: maxMeals }).map((_, slotIdx) => {
           const recipe = approvedRecipes[slotIdx];
@@ -186,15 +192,17 @@ export const PlanView: React.FC<PlanViewProps> = ({
                 key={slotIdx}
                 type="button"
                 onClick={onGoToDeck}
-                className="w-full min-h-[76px] rounded-2xl border border-dashed border-white/[0.16] bg-white/[0.02] p-4 text-left flex items-center justify-between active:scale-[0.99] transition cursor-pointer"
+                className="w-full min-h-[76px] rounded-[18px] border-[1.5px] border-dashed border-[#111111]/30 bg-white/70 p-4 text-left flex items-center justify-between active:scale-[0.99] transition cursor-pointer"
               >
                 <div>
-                  <div className="text-[12px] font-semibold text-[#8CA3C4]">{win.label}</div>
-                  <div className="text-[14px] text-[#CBD9EE] mt-0.5">
+                  <div className="font-mono-tech text-[11px] font-semibold text-[#5C6455]">
+                    {win.label}
+                  </div>
+                  <div className="text-[14px] font-medium text-[#111111] mt-0.5">
                     Tap to swipe a RecipeTin Eats meal
                   </div>
                 </div>
-                <ArrowRight size={18} className="text-[#38BDF8]" />
+                <ArrowRight size={18} className="text-[#111111]" />
               </button>
             );
           }
@@ -204,22 +212,23 @@ export const PlanView: React.FC<PlanViewProps> = ({
           const log = cookedHistory[recipe.id] || recipe.previouslyCooked;
 
           return (
-            <div key={recipe.id} className="ios-group rounded-2xl overflow-hidden">
-              <div className="px-3.5 py-2 bg-white/[0.03] border-b border-white/[0.07] flex items-center justify-between gap-2">
+            <div key={recipe.id} className="tokyo-card rounded-[18px] overflow-hidden">
+              <div className="px-3.5 py-2 bg-[#F7F6F2] border-b border-[#111111]/15 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[12px] font-semibold text-[#38BDF8]">{win.label}</span>
-                  <span className="text-[11px] text-[#8CA3C4] ml-2 hidden sm:inline">
+                  <span className="font-mono-tech text-[11px] font-semibold text-[#111111]">
+                    {win.label}
+                  </span>
+                  <span className="text-[11px] text-[#5C6455] ml-2 hidden sm:inline">
                     {win.note}
                   </span>
                 </div>
-                {/* Flexible Day Swap Controls */}
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     disabled={slotIdx === 0}
                     onClick={() => onSwapSlot(slotIdx, -1)}
                     aria-label="Swap earlier"
-                    className="w-8 h-8 rounded-full bg-white/[0.06] text-[#CBD9EE] disabled:opacity-25 flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white border border-[#111111]/25 text-[#111111] disabled:opacity-25 flex items-center justify-center cursor-pointer"
                   >
                     <ArrowUp size={14} weight="bold" />
                   </button>
@@ -228,7 +237,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                     disabled={slotIdx >= approvedRecipes.length - 1}
                     onClick={() => onSwapSlot(slotIdx, 1)}
                     aria-label="Swap later"
-                    className="w-8 h-8 rounded-full bg-white/[0.06] text-[#CBD9EE] disabled:opacity-25 flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white border border-[#111111]/25 text-[#111111] disabled:opacity-25 flex items-center justify-center cursor-pointer"
                   >
                     <ArrowDown size={14} weight="bold" />
                   </button>
@@ -241,7 +250,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                     src={recipe.image}
                     alt={recipe.title}
                     onClick={() => onInspect(recipe)}
-                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-white/[0.08] cursor-pointer"
+                    className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#111111]/20 cursor-pointer"
                   />
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
@@ -249,7 +258,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onInspect(recipe)}
-                          className="text-left text-[15px] font-semibold text-white leading-snug hover:text-[#38BDF8] cursor-pointer"
+                          className="text-left font-editorial text-[20px] font-bold text-[#111111] uppercase leading-[1.08] cursor-pointer"
                         >
                           {recipe.title}
                         </button>
@@ -257,39 +266,39 @@ export const PlanView: React.FC<PlanViewProps> = ({
                           type="button"
                           onClick={() => onRemoveMeal(recipe.id)}
                           aria-label="Remove meal"
-                          className="w-9 h-9 -mt-1 -mr-1 rounded-full text-[#7F97BA] hover:text-[#F87171] hover:bg-white/[0.06] flex items-center justify-center shrink-0 cursor-pointer"
+                          className="w-9 h-9 -mt-1 -mr-1 rounded-full text-[#5C6455] hover:text-[#111111] hover:bg-[#F7F6F2] flex items-center justify-center shrink-0 cursor-pointer"
                         >
                           <Trash size={17} />
                         </button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 mt-1 text-[12px] text-[#9BB4D8]">
-                        <span>{recipe.appliance === 'INSTANT POT' ? 'Instant Pot' : 'Oven'}</span>
+                      <div className="flex flex-wrap items-center gap-2 mt-1 font-mono-tech text-[11px] text-[#5C6455]">
+                        <span>{recipe.appliance}</span>
                         <span>·</span>
                         <span className="inline-flex items-center gap-1">
-                          <Clock size={12} /> {recipe.activeMinutes}m active
+                          <Clock size={12} /> {recipe.activeMinutes}m
                         </span>
                         <span>·</span>
-                        <span className="text-[#34D399] font-medium">
-                          Save ${recipe.savingsAud.toFixed(2)}
+                        <span className="text-[#111111] font-semibold">
+                          SAVE ${recipe.savingsAud.toFixed(2)}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                      <span className="px-2.5 py-1 rounded-full bg-[#0D1D38] text-[11px] font-medium text-[#38BDF8] inline-flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-full bg-[#F7F6F2] border border-[#111111]/20 text-[11px] font-medium text-[#111111] inline-flex items-center gap-1">
                         <Baby size={12} /> Step {recipe.babyProtocol.splitAtStep} Split
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-white/[0.05] text-[11px] text-[#A5BCDE]">
-                        M:{votes.MANN === 'YES' ? 'Yes' : '—'} / T:{votes.TIFFANY === 'YES' ? 'Yes' : '—'}
+                      <span className="px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[11px] text-[#5C6455] font-mono-tech">
+                        M:{votes.MANN === 'YES' ? 'Y' : '—'}/T:{votes.TIFFANY === 'YES' ? 'Y' : '—'}
                       </span>
                       {log && (
                         <button
                           type="button"
                           onClick={() => onToggleTwist(recipe.id)}
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[#111111] inline-flex items-center gap-1 cursor-pointer ${
                             isTwist
-                              ? 'bg-[#2589FF] text-[#040914] font-semibold'
-                              : 'bg-[#10203D] text-[#38BDF8]'
+                              ? 'bg-[#D4FF00] text-[#111111]'
+                              : 'bg-white text-[#111111]'
                           }`}
                         >
                           <Repeat size={11} />
@@ -299,7 +308,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onInspect(recipe)}
-                        className="px-2.5 py-1 rounded-full bg-[#34D399]/12 text-[11px] font-medium text-[#34D399] inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-full bg-white border border-[#111111]/25 text-[11px] font-medium text-[#111111] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <ThumbsUp size={11} />
                         {log ? `${log.rating} (${log.timesCooked}×)` : 'Log Cooked'}
@@ -308,14 +317,14 @@ export const PlanView: React.FC<PlanViewProps> = ({
                   </div>
                 </div>
 
-                {/* Launch In-Kitchen Cook Mode */}
+                {/* Launch Cook Mode CTA */}
                 <button
                   type="button"
                   onClick={() => onStartCookMode(recipe)}
-                  className="w-full min-h-[44px] rounded-xl bg-[#102242] border border-[#2589FF]/45 text-[#38BDF8] font-semibold text-[13px] flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
+                  className="w-full min-h-[46px] rounded-full bg-[#111111] text-[#D4FF00] font-editorial font-bold text-[16px] tracking-wider uppercase flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
                 >
-                  <CookingPot size={16} weight="bold" />
-                  Start Cook Mode (Keep Awake + Timers)
+                  <CookingPot size={17} weight="bold" />
+                  Start Cook Mode (Awake + Timers)
                 </button>
               </div>
             </div>
@@ -327,7 +336,7 @@ export const PlanView: React.FC<PlanViewProps> = ({
         <button
           type="button"
           onClick={onGoToShop}
-          className="w-full min-h-[52px] rounded-2xl bg-[#2589FF] text-[#040914] font-semibold text-[15px] flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
+          className="w-full min-h-[52px] rounded-full bg-[#D4FF00] border-[1.5px] border-[#111111] text-[#111111] font-editorial font-extrabold text-[17px] tracking-wider uppercase flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
         >
           Open Consolidated 2-Shop List
           <ArrowRight size={18} weight="bold" />
