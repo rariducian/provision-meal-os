@@ -7,6 +7,7 @@ import {
   Repeat,
   CheckCircle,
   Tag,
+  CookingPot,
 } from '@phosphor-icons/react';
 import { BabyVerdict, RatingValue, Recipe } from '../data/mealData';
 
@@ -22,6 +23,7 @@ interface RecipeModalProps {
   onClose: () => void;
   onToggleTwist: (recipeId: string) => void;
   onLogCooked: (recipeId: string, rating: RatingValue, naomiVerdict: BabyVerdict) => void;
+  onStartCookMode: (recipe: Recipe) => void;
 }
 
 export const RecipeModal: React.FC<RecipeModalProps> = ({
@@ -31,6 +33,7 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({
   onClose,
   onToggleTwist,
   onLogCooked,
+  onStartCookMode,
 }) => {
   const [selectedRating, setSelectedRating] = useState<RatingValue>(
     cookedEntry?.rating || 'LOVED'
@@ -110,6 +113,16 @@ export const RecipeModal: React.FC<RecipeModalProps> = ({
                 {recipe.savingsAud.toFixed(2)})
               </div>
             </div>
+
+            {/* Start Cook Mode CTA */}
+            <button
+              type="button"
+              onClick={() => onStartCookMode(recipe)}
+              className="w-full min-h-[48px] rounded-2xl bg-[#2589FF] text-[#040914] font-semibold text-[14px] flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer"
+            >
+              <CookingPot size={18} weight="bold" />
+              Start In-Kitchen Cook Mode (Awake + Timers)
+            </button>
 
             {/* Repeat Twist Card */}
             <div className="rounded-2xl bg-[#0E1D39] border border-[#2589FF]/40 p-4 space-y-2">

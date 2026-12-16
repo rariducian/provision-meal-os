@@ -24,16 +24,18 @@ import {
 interface ScheduleViewProps {
   approvedRecipes: Recipe[];
   twistEnabled: Record<string, boolean>;
+  dayShift: number;
 }
 
 export const ScheduleView: React.FC<ScheduleViewProps> = ({
   approvedRecipes,
   twistEnabled,
+  dayShift,
 }) => {
   const [expandedSlotId, setExpandedSlotId] = useState<string | null>('slot-cook-1');
   const [exported, setExported] = useState(false);
 
-  const slots = buildPlannedSlots(approvedRecipes);
+  const slots = buildPlannedSlots(approvedRecipes, dayShift);
   const recipesById: Record<string, Recipe> = {};
   approvedRecipes.forEach((r) => {
     recipesById[r.id] = r;

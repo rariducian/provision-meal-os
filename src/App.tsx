@@ -21,6 +21,7 @@ import { PlanView } from './components/PlanView';
 import { ShopView } from './components/ShopView';
 import { ScheduleView } from './components/ScheduleView';
 import { RecipeModal } from './components/RecipeModal';
+import { CookModeModal } from './components/CookModeModal';
 
 type TabId = 'DECK' | 'PLAN' | 'SHOP' | 'SYNC';
 const MAX_MEALS = 3;
@@ -74,6 +75,8 @@ export default function App() {
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [inspectRecipe, setInspectRecipe] = useState<Recipe | null>(null);
+  const [cookModeRecipe, setCookModeRecipe] = useState<Recipe | null>(null);
+  const [dayShift, setDayShift] = useState<number>(0);
 
   const candidates = useMemo(
     () =>
@@ -155,6 +158,22 @@ export default function App() {
 
   const handleResetDeck = () => {
     setSkippedIds([]);
+  };
+
+  const handleSwapSlot = (index: number, direction: -1 | 1) => {
+    setApprovedIds((prev) => {
+      const target = index + direction;
+      if (target < 0 || target >= prev.length) return prev;
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[target];
+      copy[target] = temp;
+      return copy;
+    });
+  };
+
+  const handleShiftWeek = (delta: number) => {
+    setDayShift((prev) => Math.max(0, Math.min(3, prev + delta)));
   };
 
   return (
@@ -317,6 +336,10 @@ export default function App() {
                 cookedHistory={cookedHistory}
                 planApprovedBy={planApprovedBy}
                 activePartner={activePartner}
+                dayShift={dayShift}
+                onShiftWeek={handleShiftWeek}
+                onSwapSlot={handleSwapSlot}
+                onStartCookMode={(r) => setCookModeRecipe(r)}
                 onRemoveMeal={handleRemoveMeal}
                 onInspect={setInspectRecipe}
                 onToggleTwist={handleToggleTwist}
@@ -339,6 +362,7 @@ export default function App() {
               <ScheduleView
                 approvedRecipes={approvedRecipes}
                 twistEnabled={twistEnabled}
+                dayShift={dayShift}
               />
             )}
           </section>
@@ -391,6 +415,16 @@ export default function App() {
         onClose={() => setInspectRecipe(null)}
         onToggleTwist={handleToggleTwist}
         onLogCooked={handleLogCooked}
+        onStartCookMode={(r) => {
+          setInspectRecipe(null);
+          setCookModeRecipe(r);
+        }}
+      />
+
+      <CookModeModal
+        recipe={cookModeRecipe}
+        isTwistOn={cookModeRecipe ? Boolean(twistEnabled[cookModeRecipe.id]) : false}
+        onClose={() => setCookModeRecipe(null)}
       />
     </div>
   );

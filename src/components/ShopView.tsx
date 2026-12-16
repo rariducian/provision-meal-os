@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Tag } from '@phosphor-icons/react';
-import { Recipe, SpecialItem, Supermarket } from '../data/mealData';
+import { Check, Tag, GitMerge } from '@phosphor-icons/react';
+import { Recipe, Supermarket } from '../data/mealData';
+import { consolidateShopItems, ConsolidatedShopItem } from '../utils/consolidate';
 
 interface ShopViewProps {
   approvedRecipes: Recipe[];
@@ -18,26 +19,12 @@ export const ShopView: React.FC<ShopViewProps> = ({
 }) => {
   const [storeFilter, setStoreFilter] = useState<'ALL' | Supermarket>('ALL');
 
-  const allItems: Array<SpecialItem & { recipeTitle: string }> = [];
-  approvedRecipes.forEach((r) => {
-    r.ingredients.forEach((ing) => {
-      allItems.push({ ...ing, recipeTitle: r.title });
-    });
-    if (twistEnabled[r.id]) {
-      allItems.push({
-        id: `${r.id}-twist`,
-        name: `Twist: ${r.twist.extraIngredient}`,
-        quantity: '1 set',
-        store: r.stores[0],
-        aisle: 'Twist Upgrade',
-        regularPrice: 3.2,
-        specialPrice: 2.8,
-        isSpecial: false,
-        shopWave: r.shopWave,
-        recipeTitle: r.title,
-      });
-    }
-  });
+  const allItems = useMemo(
+    () => consolidateShopItems(approvedRecipes, twistEnabled),
+    [approvedRecipes, twistEnabled]
+  );
+
+  const mergedCount = allItems.filter((i) => i.mealCount > 1).length;
 
   const filtered =
     storeFilter === 'ALL' ? allItems : allItems.filter((i) => i.store === storeFilter);
@@ -55,7 +42,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
   const renderWave = (
     waveTitle: string,
     windowLabel: string,
-    items: Array<SpecialItem & { recipeTitle: string }>
+    items: ConsolidatedShopItem[]
   ) => (
     <div className="space-y-2">
       <div className="px-1 flex items-end justify-between gap-2">
@@ -80,7 +67,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onToggleItem(item.id)}
-                  className={`w-full min-h-[56px] px-4 py-3 flex items-center justify-between gap-3 text-left transition cursor-pointer ${
+                  className={`w-full min-h-[58px] px-4 py-3 flex items-center justify-between gap-3 text-left transition cursor-pointer ${
                     done ? 'opacity-45 bg-black/20' : 'active:bg-white/[0.04]'
                   }`}
                 >
@@ -95,15 +82,29 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       {done && <Check size={13} weight="bold" />}
                     </span>
                     <div className="min-w-0">
-                      <div
-                        className={`text-[14px] font-medium truncate ${
-                          done ? 'line-through text-[#7F97BA]' : 'text-[#F2F6FD]'
-                        }`}
-                      >
-                        {item.name}
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`text-[14px] font-medium truncate ${
+                            done ? 'line-through text-[#7F97BA]' : 'text-[#F2F6FD]'
+                          }`}
+                        >
+                          {item.name}
+                        </span>
+                        {item.mealCount > 1 && (
+                          <span className="shrink-0 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#2589FF]/20 text-[#38BDF8] text-[10px] font-semibold">
+                            <GitMerge size={10} weight="bold" />
+                            {item.mealCount} meals
+                          </span>
+                        )}
                       </div>
                       <div className="text-[12px] text-[#8CA3C4] truncate">
-                        {item.quantity} · {item.store === 'WOOLWORTHS' ? 'Woolworths' : item.store === 'COLES' ? 'Coles' : 'Aldi'} · {item.aisle}
+                        {item.quantityDisplay} ·{' '}
+                        {item.store === 'WOOLWORTHS'
+                          ? 'Woolworths'
+                          : item.store === 'COLES'
+                          ? 'Coles'
+                          : 'Aldi'}{' '}
+                        · {item.aisle}
                       </div>
                     </div>
                   </div>
@@ -141,18 +142,26 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </span>
       </div>
 
-      {/* Basket Summary + Native iOS Segmented Filter */}
+      {/* Basket Summary + Consolidation Badge + Native iOS Segmented Filter */}
       <div className="ios-group rounded-2xl p-4 space-y-3.5">
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-2">
           <div>
-            <div className="text-[12px] text-[#8CA3C4]">Estimated weekly basket</div>
+            <div className="text-[12px] text-[#8CA3C4]">Consolidated weekly basket</div>
             <div className="text-[24px] font-semibold tracking-tight text-white mt-0.5">
               ${totalCost.toFixed(2)}
             </div>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#34D399]/15 text-[#34D399] font-mono-tech text-[12px] font-semibold">
-            Save ${totalSaved.toFixed(2)}
-          </span>
+          <div className="flex flex-col items-end gap-1">
+            <span className="px-3 py-1 rounded-full bg-[#34D399]/15 text-[#34D399] font-mono-tech text-[12px] font-semibold">
+              Save ${totalSaved.toFixed(2)}
+            </span>
+            {mergedCount > 0 && (
+              <span className="text-[11px] text-[#38BDF8] inline-flex items-center gap-1">
+                <GitMerge size={12} weight="bold" />
+                {mergedCount} shared item{mergedCount > 1 ? 's' : ''} merged
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Native iOS Segmented Control */}
@@ -192,7 +201,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
       {allItems.length === 0 ? (
         <div className="ios-group rounded-2xl p-6 text-center text-[14px] text-[#8CA3C4]">
-          Approve at least 1 meal in Deck to generate your 2-shop split list.
+          Approve at least 1 meal in Deck to generate your consolidated 2-shop list.
         </div>
       ) : (
         <>

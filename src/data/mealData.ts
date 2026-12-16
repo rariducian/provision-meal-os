@@ -693,7 +693,28 @@ export const REAL_CALENDAR_BUSY: CalendarBusyBlock[] = [
   },
 ];
 
-export function buildPlannedSlots(approvedRecipes: Recipe[]): PlannedSlot[] {
+function addDaysIso(isoWithOffset: string, days: number): string {
+  if (days === 0) return isoWithOffset;
+  const d = new Date(isoWithOffset);
+  d.setUTCDate(d.getUTCDate() + days);
+  // Preserve +11:00 Melbourne local representation cleanly
+  const melb = new Date(d.getTime() + 11 * 3600 * 1000);
+  const yyyy = melb.getUTCFullYear();
+  const mm = String(melb.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(melb.getUTCDate()).padStart(2, '0');
+  const hh = String(melb.getUTCHours()).padStart(2, '0');
+  const min = String(melb.getUTCMinutes()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}:00+11:00`;
+}
+
+function formatDayLabel(isoWithOffset: string): string {
+  const melb = new Date(new Date(isoWithOffset).getTime() + 11 * 3600 * 1000);
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  return `${days[melb.getUTCDay()]} ${melb.getUTCDate()} ${months[melb.getUTCMonth()]}`;
+}
+
+export function buildPlannedSlots(approvedRecipes: Recipe[], shiftDays = 0): PlannedSlot[] {
   const r1 = approvedRecipes[0];
   const r2 = approvedRecipes[1];
   const r3 = approvedRecipes[2];
@@ -716,17 +737,22 @@ export function buildPlannedSlots(approvedRecipes: Recipe[]): PlannedSlot[] {
   ];
 
   if (r1) {
+    const startIso = addDaysIso('2026-12-17T16:30:00+11:00', shiftDays);
+    const endIso = addDaysIso('2026-12-17T17:15:00+11:00', shiftDays);
     slots.push({
       id: 'slot-cook-1',
       kind: 'COOK',
-      dayLabel: 'THU 17 DEC',
-      dateIso: '2026-12-17',
-      startIso: '2026-12-17T16:30:00+11:00',
-      endIso: '2026-12-17T17:15:00+11:00',
+      dayLabel: formatDayLabel(startIso),
+      dateIso: startIso.slice(0, 10),
+      startIso,
+      endIso,
       timeRange: '16:30 – 17:15',
       title: `BATCH 01 // ${r1.title}`,
       location: 'Home Kitchen — Blackburn North',
-      reason: `Covers Thu–Sat (${r1.batchDays}d batch) so Fri Twilight Market & Sat Carols need zero cooking.`,
+      reason:
+        shiftDays > 0
+          ? `Shifted +${shiftDays}d after weeknight change (${r1.batchDays}d batch).`
+          : `Covers Thu–Sat (${r1.batchDays}d batch) so Fri Twilight Market & Sat Carols need zero cooking.`,
       mealId: r1.id,
       attendees: PARTNER_EMAILS,
     });
@@ -748,34 +774,44 @@ export function buildPlannedSlots(approvedRecipes: Recipe[]): PlannedSlot[] {
   });
 
   if (r2) {
+    const startIso = addDaysIso('2026-12-20T16:30:00+11:00', shiftDays);
+    const endIso = addDaysIso('2026-12-20T17:10:00+11:00', shiftDays);
     slots.push({
       id: 'slot-cook-2',
       kind: 'COOK',
-      dayLabel: 'SUN 20 DEC',
-      dateIso: '2026-12-20',
-      startIso: '2026-12-20T16:30:00+11:00',
-      endIso: '2026-12-20T17:10:00+11:00',
+      dayLabel: formatDayLabel(startIso),
+      dateIso: startIso.slice(0, 10),
+      startIso,
+      endIso,
       timeRange: '16:30 – 17:10',
       title: `BATCH 02 // ${r2.title}`,
       location: 'Home Kitchen — Blackburn North',
-      reason: `Covers Sun–Mon (${r2.batchDays}d batch) ahead of Monday Supported Playgroup.`,
+      reason:
+        shiftDays > 0
+          ? `Shifted +${shiftDays}d after weeknight change (${r2.batchDays}d batch).`
+          : `Covers Sun–Mon (${r2.batchDays}d batch) ahead of Monday Supported Playgroup.`,
       mealId: r2.id,
       attendees: PARTNER_EMAILS,
     });
   }
 
   if (r3) {
+    const startIso = addDaysIso('2026-12-22T16:45:00+11:00', shiftDays);
+    const endIso = addDaysIso('2026-12-22T17:25:00+11:00', shiftDays);
     slots.push({
       id: 'slot-cook-3',
       kind: 'COOK',
-      dayLabel: 'TUE 22 DEC',
-      dateIso: '2026-12-22',
-      startIso: '2026-12-22T16:45:00+11:00',
-      endIso: '2026-12-22T17:25:00+11:00',
+      dayLabel: formatDayLabel(startIso),
+      dateIso: startIso.slice(0, 10),
+      startIso,
+      endIso,
       timeRange: '16:45 – 17:25',
       title: `BATCH 03 // ${r3.title}`,
       location: 'Home Kitchen — Blackburn North',
-      reason: `Open Tuesday afternoon window; covers Tue–Wed (${r3.batchDays}d batch).`,
+      reason:
+        shiftDays > 0
+          ? `Shifted +${shiftDays}d after weeknight change (${r3.batchDays}d batch).`
+          : `Open Tuesday afternoon window; covers Tue–Wed (${r3.batchDays}d batch).`,
       mealId: r3.id,
       attendees: PARTNER_EMAILS,
     });
